@@ -20,10 +20,10 @@
     <div id="token-banner" class="token-banner">
       <div class="token-card">
         <h2>Mapbox 토큰 필요</h2>
-        <p>
+        <p id="token-banner-desc">
           <a href="https://account.mapbox.com/access-tokens/" target="_blank" rel="noopener"
             >Mapbox 계정</a
-          >에서 무료 Public token을 발급한 뒤 붙여 넣으세요. (pk.로 시작)
+          >에서 Public token(pk.)을 발급해 붙여 넣으세요.
         </p>
         <input
           id="token-input"
@@ -35,8 +35,9 @@
       </div>
     </div>
 
-    <div id="desktop-notice" class="desktop-notice" hidden>
-      <p>이 앱은 <strong>휴대폰 전용</strong>입니다. Netlify 주소를 폰 브라우저에서 열고 「홈 화면에 추가」하세요.</p>
+    <div id="desktop-hint" class="desktop-hint hidden">
+      <p>💡 휴대폰에서 쓰면 더 좋아요. 폰 브라우저로 이 주소를 열고 「홈 화면에 추가」하세요.</p>
+      <button type="button" id="desktop-hint-close">닫기</button>
     </div>
 
     <div id="install-hint" class="install-hint hidden">
@@ -130,6 +131,6 @@
     <script src="https://api.mapbox.com/mapbox-gl-js/v3.9.0/mapbox-gl.js"></script>
     <script src="config.js" onerror="void 0"></script>
     <script src="js/offline-store.js"></script>
-    <script src="js/app.js?v=10"></script>
+    <script src="js/app.js?v=11"></script>
   </body>
 </html>

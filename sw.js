@@ -1,4 +1,4 @@
-const CACHE = "mongolia-nav-v2";
+const CACHE = "mongolia-nav-v3";
 
 const ASSETS = [
   "./",
@@ -7,7 +7,6 @@ const ASSETS = [
   "./js/offline-store.js",
   "./js/app.js",
   "./data/route.json",
-  "./config.js",
   "./manifest.json",
   "./icons/icon.svg",
   "./netlify.toml",
@@ -40,6 +39,11 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (request.method !== "GET") return;
+
+  if (url.pathname.endsWith("/config.js")) {
+    event.respondWith(fetch(request));
+    return;
+  }
 
   event.respondWith(
     caches.match(request).then((cached) => {

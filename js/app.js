@@ -254,19 +254,39 @@ function registerServiceWorker() {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
 
+function isPhoneLike() {
+  return (
+    window.matchMedia("(max-width: 900px)").matches ||
+    window.matchMedia("(pointer: coarse)").matches ||
+    /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+  );
+}
+
+function isNetlifyHost() {
+  return /\.netlify\.app$/i.test(window.location.hostname);
+}
+
 function setupMobileUI() {
   const sidebar = document.getElementById("sidebar");
   const backdrop = document.getElementById("sidebar-backdrop");
   const menuBtn = document.getElementById("menu-toggle");
-  const desktopNotice = document.getElementById("desktop-notice");
-  const mqDesktop = window.matchMedia("(min-width: 901px)");
+  const desktopHint = document.getElementById("desktop-hint");
 
-  const syncDesktopNotice = () => {
-    if (mqDesktop.matches) desktopNotice?.removeAttribute("hidden");
-    else desktopNotice?.setAttribute("hidden", "");
+  const syncDesktopHint = () => {
+    if (!desktopHint) return;
+    const show = !isPhoneLike() && window.matchMedia("(min-width: 901px)").matches;
+    desktopHint.classList.toggle("hidden", !show);
   };
-  syncDesktopNotice();
-  mqDesktop.addEventListener("change", syncDesktopNotice);
+  syncDesktopHint();
+  window.matchMedia("(min-width: 901px)").addEventListener("change", syncDesktopHint);
+
+  document.getElementById("desktop-hint-close")?.addEventListener("click", () => {
+    desktopHint?.classList.add("hidden");
+    localStorage.setItem("desktop_hint_dismissed", "1");
+  });
+  if (localStorage.getItem("desktop_hint_dismissed")) {
+    desktopHint?.classList.add("hidden");
+  }
 
   const closeSidebar = () => {
     sidebar?.classList.remove("is-open");
@@ -1213,8 +1233,19 @@ function showTokenBanner(onSubmit) {
   const banner = document.getElementById("token-banner");
   const input = document.getElementById("token-input");
   const btn = document.getElementById("token-submit");
+  const desc = document.getElementById("token-banner-desc");
+
+  if (desc && isNetlifyHost()) {
+    desc.innerHTML = `
+      Netlify에 <strong>MAPBOX_TOKEN</strong>이 없습니다.<br>
+      Site configuration → Environment variables → 추가 후 <strong>Redeploy</strong> 하세요.<br>
+      또는 아래에 토큰을 직접 붙여 넣어도 됩니다.
+    `;
+  }
 
   banner.classList.remove("hidden");
+  if (btn.dataset.bound) return;
+  btn.dataset.bound = "1";
   btn.addEventListener("click", () => {
     const token = input.value.trim();
     if (!token.startsWith("pk.")) {
@@ -1279,7 +1310,7 @@ async function main() {
   };
 
   const token = getToken();
-  saveToken(token);
+  if (token) saveToken(token);
 
   if (token) {
     hideTokenBanner();

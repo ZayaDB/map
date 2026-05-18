@@ -1,0 +1,116 @@
+{
+  "route": [
+    {
+      "name": "Ulaanbaatar",
+      "lat": 47.8864,
+      "lng": 106.9057,
+      "type": "start",
+      "date": "2026-07-05",
+      "day": 1
+    },
+    {
+      "name": "Elsen Tasarkhai",
+      "lat": 47.3086,
+      "lng": 103.9656,
+      "type": "desert",
+      "date": "2026-07-05",
+      "day": 1
+    },
+    {
+      "name": "Kharkhorin",
+      "lat": 47.1975,
+      "lng": 102.8238,
+      "type": "city",
+      "date": "2026-07-05",
+      "day": 1
+    },
+    {
+      "name": "Ugii Lake Tourist Camp",
+      "lat": 47.7612,
+      "lng": 102.7324,
+      "type": "camp",
+      "date": "2026-07-05",
+      "day": 1
+    },
+    {
+      "name": "Ugii Lake",
+      "lat": 47.7612,
+      "lng": 102.7324,
+      "type": "lake",
+      "date": "2026-07-06",
+      "day": 2
+    },
+    {
+      "name": "Khorgo Volcano",
+      "lat": 48.1694,
+      "lng": 99.8746,
+      "type": "volcano",
+      "date": "2026-07-06",
+      "day": 2
+    },
+    {
+      "name": "Terkhiin Tsagaan Lake",
+      "lat": 48.147,
+      "lng": 99.7231,
+      "type": "tent",
+      "date": "2026-07-06",
+      "day": 2
+    },
+    {
+      "name": "Terkhiin Tsagaan Lake",
+      "lat": 48.147,
+      "lng": 99.7231,
+      "type": "lake",
+      "date": "2026-07-07",
+      "day": 3
+    },
+    {
+      "name": "Tsenkher Hot Springs",
+      "lat": 47.3325,
+      "lng": 101.6808,
+      "type": "hot_spring",
+      "date": "2026-07-07",
+      "day": 3
+    },
+    {
+      "name": "Tsenkher Hot Springs",
+      "lat": 47.3325,
+      "lng": 101.6808,
+      "type": "hot_spring",
+      "date": "2026-07-08",
+      "day": 4
+    },
+    {
+      "name": "Ulaan Tsutgalan",
+      "lat": 46.8588,
+      "lng": 101.9543,
+      "type": "waterfall",
+      "date": "2026-07-08",
+      "day": 4
+    },
+    {
+      "name": "Ulaan Tsutgalan",
+      "lat": 46.8588,
+      "lng": 101.9543,
+      "type": "waterfall",
+      "date": "2026-07-09",
+      "day": 5
+    },
+    {
+      "name": "Erdene Zuu Monastery",
+      "lat": 47.2,
+      "lng": 102.8417,
+      "type": "monastery",
+      "date": "2026-07-09",
+      "day": 5
+    },
+    {
+      "name": "Terelj",
+      "lat": 47.9156,
+      "lng": 107.425,
+      "type": "resort",
+      "date": "2026-07-09",
+      "day": 5
+    }
+  ]
+}

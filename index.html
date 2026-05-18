@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#15803d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <title>몽골 여행 네비</title>
+    <link
+      href="https://api.mapbox.com/mapbox-gl-js/v3.9.0/mapbox-gl.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="token-banner" class="token-banner">
+      <div class="token-card">
+        <h2>Mapbox 토큰 필요</h2>
+        <p>
+          <a href="https://account.mapbox.com/access-tokens/" target="_blank" rel="noopener"
+            >Mapbox 계정</a
+          >에서 무료 Public token을 발급한 뒤 붙여 넣으세요. (pk.로 시작)
+        </p>
+        <input
+          id="token-input"
+          type="text"
+          placeholder="pk.eyJ..."
+          autocomplete="off"
+        />
+        <button type="button" id="token-submit">지도 열기</button>
+      </div>
+    </div>
+
+    <div id="desktop-notice" class="desktop-notice" hidden>
+      <p>이 앱은 <strong>휴대폰 전용</strong>입니다. Netlify 주소를 폰 브라우저에서 열고 「홈 화면에 추가」하세요.</p>
+    </div>
+
+    <div id="install-hint" class="install-hint hidden">
+      <p>📲 <strong>홈 화면에 추가</strong>하면 오프라인에 더 좋습니다</p>
+      <button type="button" id="install-hint-close">닫기</button>
+    </div>
+
+    <div class="layout">
+      <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+      <aside id="sidebar" class="sidebar">
+        <header class="sidebar-header">
+          <h1>몽골 중부 루트</h1>
+          <p>2026-07-05 ~ 07-09 · 14개 정거장</p>
+          <p id="trip-summary" class="trip-summary"></p>
+          <p id="offline-status" class="offline-status">오프라인 패키지: 없음</p>
+          <button type="button" id="offline-save" class="offline-save">📥 오프라인용 저장</button>
+        </header>
+        <div id="day-list" class="day-list"></div>
+      </aside>
+      <div class="map-wrap">
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="경로 목록">☰</button>
+        <div id="offline-banner" class="offline-banner hidden" role="status"></div>
+        <div id="map"></div>
+        <div id="map-error" class="map-error" role="alert"></div>
+        <div id="route-loading" class="route-loading" aria-live="polite">
+          <span class="route-loading-spinner"></span>
+          <span class="route-loading-text">실제 도로 경로 계산 중…</span>
+        </div>
+        <div id="route-success" class="route-success" role="status">실제 도로 경로가 적용되었습니다</div>
+
+        <div id="drive-mode" class="drive-mode" aria-label="운행 안내">
+          <header class="drive-banner">
+            <div class="drive-banner-main">
+              <span id="drive-icon" class="drive-icon" aria-hidden="true">↑</span>
+              <div class="drive-banner-text">
+                <p id="drive-instruction" class="drive-instruction">안내를 시작하세요</p>
+                <p id="drive-road" class="drive-road"></p>
+              </div>
+            </div>
+            <p id="drive-next" class="drive-next">다음 안내가 여기 표시됩니다</p>
+          </header>
+          <button type="button" id="drive-recenter" class="drive-recenter" title="현재 위치로">◎</button>
+          <footer class="drive-bar">
+            <button type="button" id="drive-exit" class="drive-exit" aria-label="안내 종료">✕</button>
+            <div class="drive-bar-stats">
+              <span id="drive-eta" class="drive-stat">—</span>
+              <span id="drive-dist" class="drive-stat">—</span>
+              <span id="drive-arrive" class="drive-stat drive-arrive">—</span>
+            </div>
+            <span id="drive-dest-label" class="drive-dest-chip">목적지</span>
+          </footer>
+        </div>
+
+        <div id="gps-panel" class="gps-panel">
+          <div class="gps-panel-row">
+            <button type="button" id="gps-start-drive" class="gps-start-drive">▶ 안내 시작</button>
+          </div>
+          <div class="gps-panel-row">
+            <button type="button" id="gps-toggle" class="gps-toggle">📍 위치만 추적</button>
+            <label class="gps-follow-label">
+              <input type="checkbox" id="gps-follow" checked />
+              따라가기
+            </label>
+          </div>
+          <p id="gps-status" class="gps-status">GPS 대기 중</p>
+          <p id="gps-dest" class="gps-dest">목적지: —</p>
+          <p id="gps-distance" class="gps-distance">—</p>
+          <p id="gps-speed" class="gps-speed">속도: —</p>
+        </div>
+        <aside id="nav-panel" class="nav-panel hidden" aria-label="구간 네비게이션">
+          <div class="nav-panel-header">
+            <div>
+              <p class="nav-label">구간 안내</p>
+              <p class="nav-route"><span id="nav-from"></span> → <span id="nav-to"></span></p>
+              <p id="nav-meta" class="nav-meta"></p>
+            </div>
+            <button type="button" id="nav-close" class="nav-close" aria-label="닫기">×</button>
+          </div>
+          <ol id="nav-steps" class="nav-steps"></ol>
+          <div class="nav-controls nav-controls-top">
+            <button type="button" id="nav-start-drive" class="nav-start-drive">▶ 운행 안내 시작</button>
+          </div>
+          <div class="nav-controls">
+            <button type="button" id="nav-prev-leg">← 이전 구간</button>
+            <button type="button" id="nav-next-leg">다음 구간 →</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.9.0/mapbox-gl.js"></script>
+    <script src="config.js" onerror="void 0"></script>
+    <script src="js/offline-store.js"></script>
+    <script src="js/app.js?v=10"></script>
+  </body>
+</html>

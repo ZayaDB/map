@@ -1,0 +1,8 @@
+{
+  "name": "mongolia-route-map",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve . -l 3000",
+    "build": "node scripts/build-config.js"
+  }
+}
